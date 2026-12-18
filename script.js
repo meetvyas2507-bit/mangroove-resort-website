@@ -18,6 +18,75 @@ navigation.addEventListener("click", (event) => {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+const entranceScene = document.querySelector("#top");
+const entranceStage = entranceScene.querySelector(".hero-stage");
+const transitionCopy = entranceScene.querySelector(".hero-transition-copy");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if (!reduceMotion.matches) {
+  entranceStage.classList.add("is-entering");
+  window.setTimeout(() => entranceStage.classList.remove("is-entering"), 1800);
+}
+
+function clamp(value, min = 0, max = 1) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function smoothstep(start, end, value) {
+  const progress = clamp((value - start) / (end - start));
+  return progress * progress * (3 - 2 * progress);
+}
+
+function updateEntranceScene() {
+  const stageStyle = getComputedStyle(entranceStage);
+  const stickyTop = stageStyle.position === "sticky"
+    ? parseFloat(stageStyle.top) || 0
+    : 0;
+  const sceneTop = entranceScene.getBoundingClientRect().top + window.scrollY;
+  const scrollRange = Math.max(1, entranceScene.offsetHeight - entranceStage.offsetHeight - stickyTop);
+  const rawProgress = clamp((window.scrollY - (sceneTop - stickyTop)) / scrollRange);
+  const progress = reduceMotion.matches ? 0 : smoothstep(0, 1, rawProgress);
+  const compact = window.innerWidth <= 760;
+  const startWidth = compact ? 80 : 56;
+  const startHeight = compact ? 60 : 82;
+  const startRotation = compact ? -9 : -12;
+
+  entranceStage.dataset.progress = progress.toFixed(3);
+  entranceStage.style.setProperty("--media-width", `${startWidth + (100 - startWidth) * progress}%`);
+  entranceStage.style.setProperty("--media-height", `${startHeight + (100 - startHeight) * progress}%`);
+  entranceStage.style.setProperty("--media-right", `${6 * (1 - progress)}%`);
+  entranceStage.style.setProperty("--media-rotate-y", `${startRotation * (1 - progress)}deg`);
+  entranceStage.style.setProperty("--media-rotate-x", `${(compact ? 2 : 4) * (1 - progress)}deg`);
+  entranceStage.style.setProperty("--media-scale", `${0.96 + 0.04 * progress}`);
+  entranceStage.style.setProperty("--media-radius", `${(compact ? 14 : 18) * (1 - progress)}px`);
+  entranceStage.style.setProperty("--media-shadow", `${0.4 * (1 - progress)}`);
+  entranceStage.style.setProperty("--hero-content-opacity", String(1 - smoothstep(0.05, 0.3, progress)));
+  entranceStage.style.setProperty("--hero-content-shift", `${-34 * progress}px`);
+
+  const copyIn = smoothstep(0.2, 0.4, progress);
+  const copyOut = 1 - smoothstep(0.68, 0.88, progress);
+  const copyOpacity = Math.min(copyIn, copyOut);
+  entranceStage.style.setProperty("--transition-opacity", String(copyOpacity));
+  entranceStage.style.setProperty("--transition-shift", `${24 * (1 - copyOpacity)}px`);
+  entranceStage.style.setProperty("--caption-opacity", String(1 - smoothstep(0.8, 0.98, progress)));
+  entranceStage.style.setProperty("--cue-opacity", String(1 - smoothstep(0.04, 0.18, progress)));
+  transitionCopy.setAttribute("aria-hidden", String(copyOpacity < 0.5));
+}
+
+let entranceUpdatePending = false;
+function scheduleEntranceUpdate() {
+  if (entranceUpdatePending) return;
+  entranceUpdatePending = true;
+  requestAnimationFrame(() => {
+    entranceUpdatePending = false;
+    updateEntranceScene();
+  });
+}
+
+window.addEventListener("scroll", scheduleEntranceUpdate, { passive: true });
+window.addEventListener("resize", scheduleEntranceUpdate);
+updateEntranceScene();
+
 const bookingForm = document.querySelector("#booking-form");
 const checkInField = document.querySelector("#check-in");
 const checkOutField = document.querySelector("#check-out");
