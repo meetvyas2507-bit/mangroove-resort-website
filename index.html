@@ -29,7 +29,7 @@
         <a href="#story">Our place</a>
         <a href="#stay">The stay</a>
         <a href="#gallery">Gallery</a>
-        <a class="nav-cta" href="#contact">Plan your stay <span aria-hidden="true">↗</span></a>
+        <a class="nav-cta" href="#booking">Plan your stay <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -45,6 +45,89 @@
         </div>
         <div class="hero-caption"><span>01</span><span>THE RESORT, IN ITS OWN ELEMENT</span></div>
         <div class="hero-vertical">A LITTLE CLOSER TO NATURE</div>
+      </section>
+
+      <section class="booking section-wrap" id="booking" aria-labelledby="booking-title">
+        <div class="booking-heading reveal">
+          <div>
+            <span class="eyebrow"><span></span> Start planning</span>
+            <h2 id="booking-title">Make room for<br><em>a little escape.</em></h2>
+          </div>
+          <p>Tell us when you’d like to visit and what you need. We’ll prepare your stay request for Mangroove Resort.</p>
+        </div>
+        <div class="booking-panel reveal">
+          <form id="booking-form">
+            <div class="booking-fields">
+              <label class="form-field" for="check-in">Check-in
+                <input id="check-in" name="checkIn" type="date" required>
+              </label>
+              <label class="form-field" for="check-out">Check-out
+                <input id="check-out" name="checkOut" type="date" required>
+              </label>
+              <label class="form-field" for="guest-name">Your name
+                <input id="guest-name" name="guestName" type="text" autocomplete="name" placeholder="Name for the request" required>
+              </label>
+              <label class="form-field" for="guest-contact">Phone or email
+                <input id="guest-contact" name="guestContact" type="text" autocomplete="tel" placeholder="How the resort can reach you" required>
+              </label>
+              <label class="form-field" for="adults">Adults
+                <select id="adults" name="adults" required>
+                  <option value="1">1 adult</option>
+                  <option value="2" selected>2 adults</option>
+                  <option value="3">3 adults</option>
+                  <option value="4">4 adults</option>
+                  <option value="5">5 adults</option>
+                  <option value="6">6 adults</option>
+                  <option value="7">7 adults</option>
+                  <option value="8">8 adults</option>
+                </select>
+              </label>
+              <label class="form-field" for="children">Children under 10
+                <select id="children" name="children" required>
+                  <option value="0" selected>None</option>
+                  <option value="1">1 child</option>
+                  <option value="2">2 children</option>
+                  <option value="3">3 children</option>
+                  <option value="4">4 children</option>
+                  <option value="5">5 children</option>
+                  <option value="6">6 children</option>
+                </select>
+              </label>
+            </div>
+            <div class="booking-preferences">
+              <fieldset class="form-choice">
+                <legend>Bed preference</legend>
+                <div class="choice-row">
+                  <label><input type="radio" name="bed" value="Single bed" checked><span>Single bed</span></label>
+                  <label><input type="radio" name="bed" value="Double bed"><span>Double bed</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="form-choice">
+                <legend>Room preference</legend>
+                <div class="choice-row">
+                  <label><input type="radio" name="room" value="AC room" checked><span>AC room</span></label>
+                  <label><input type="radio" name="room" value="Non-AC room"><span>Non-AC room</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="booking-submit">
+              <button class="button button-green" type="submit">Prepare stay request <span aria-hidden="true">↗</span></button>
+              <p>This prepares a request to share with the resort. Call <a href="tel:07744036427">07744036427</a> to check availability and confirm.</p>
+            </div>
+          </form>
+          <div class="booking-result" id="booking-result" hidden aria-live="polite">
+            <div>
+              <span class="eyebrow"><span></span> Your request is ready</span>
+              <p class="booking-result-note">Copy these details, then call <a href="tel:07744036427">07744036427</a> to check availability. This page does not send or store your information.</p>
+              <pre id="booking-summary"></pre>
+            </div>
+            <div class="booking-actions">
+              <button class="copy-request" type="button" id="copy-request">Copy request</button>
+              <a class="call-to-confirm" href="tel:07744036427">Call to confirm <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
+          </div>
+        </div>
       </section>
 
       <section class="intro section-wrap" id="story">
@@ -147,12 +230,13 @@
         <div class="contact-content reveal">
           <span class="eyebrow eyebrow-light"><span></span> Your time away starts here</span>
           <h2>Ready for a<br><em>change of pace?</em></h2>
-          <p>Get in touch with Mangroove Resort to ask about your stay.</p>
+          <p>Share your preferred dates and room details to prepare a stay request.</p>
+          <a class="button button-light contact-booking-link" href="#booking">Start a stay request <span aria-hidden="true">↑</span></a>
           <div class="contact-placeholder">
             <span class="contact-icon" aria-hidden="true">↗</span>
-            <span><strong>Booking contact coming soon</strong><small>Resort phone or email will be added here.</small></span>
+            <span><strong>Call Mangroove Resort</strong><small><a href="tel:07744036427">07744036427</a></small></span>
           </div>
-          <p class="contact-edit-note">This preview is ready to share. Add the resort's confirmed contact details before publishing for bookings.</p>
+          <p class="contact-edit-note">Ask about availability and confirm your booking directly with the resort.</p>
         </div>
       </section>
     </main>
