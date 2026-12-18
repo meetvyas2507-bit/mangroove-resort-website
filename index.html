@@ -7,9 +7,9 @@
     <meta name="description" content="Discover Mangroove Resort: a garden-side stay with a pool and coastal views.">
     <title>Mangroove Resort — Find your slower side</title>
     <link rel="preload" as="image" href="assets/pool-gardens.jpeg">
-    <link rel="stylesheet" href="styles.css?v=tour-videos-soundtrack-1">
+    <link rel="stylesheet" href="styles.css?v=tour-native-volume-1">
     <script>document.documentElement.classList.add("js");</script>
-    <script src="script.js?v=tour-music-autostart-1" defer></script>
+    <script src="script.js?v=tour-native-volume-sync-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -113,12 +113,8 @@
           <p>Explore the grounds, guest room, and pool before planning your stay.</p>
         </div>
         <div class="tour-audio-bar reveal">
-          <p>Videos are muted. Play any clip to start the peaceful instrumental; use the button to pause or resume.</p>
-          <button class="tour-music-button" id="tour-music-toggle" type="button" aria-pressed="false" aria-controls="tour-soundtrack">
-            <span class="tour-music-icon" aria-hidden="true">♫</span>
-            <span id="tour-music-label">Play peaceful music</span>
-          </button>
-          <p class="tour-music-status" id="tour-music-status" role="status" aria-live="polite">Soundtrack off · video audio muted</p>
+          <p>Video player volume and mute controls adjust the instrumental. The original clip audio stays silent, and the music follows video playback.</p>
+          <p class="tour-music-status" id="tour-music-status" role="status" aria-live="polite">Soundtrack ready · play any tour video</p>
         </div>
         <audio class="tour-soundtrack" id="tour-soundtrack" src="assets/mangroove-peaceful-instrumental.wav" loop preload="auto"></audio>
         <div class="tour-video-grid">

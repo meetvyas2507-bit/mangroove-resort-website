@@ -141,13 +141,9 @@ h2 { font-size: clamp(43px, 5.3vw, 70px); line-height: 1.06; margin: 0; }
 .film-heading h2 { margin-top: 27px; }
 .film-heading h2 em { color: #7d8c65; }
 .film-heading > p { max-width: 250px; margin: 0 0 6px; color: #68746b; font-size: 13px; line-height: 1.9; }
-.tour-audio-bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 24px; margin-bottom: 28px; padding: 20px 23px; background: #e9ebe1; }
+.tour-audio-bar { margin-bottom: 28px; padding: 20px 23px; background: #e9ebe1; }
 .tour-audio-bar > p:first-child { max-width: 430px; margin: 0; color: #68746b; font-size: 11px; line-height: 1.7; }
-.tour-music-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 11px; padding: 0 17px; border: 1px solid var(--green); background: var(--green); color: #fff; cursor: pointer; font: 11px var(--sans); transition: background .2s ease; }
-.tour-music-button:hover { background: #425f49; }
-.tour-music-button:focus-visible { outline: 2px solid #71815d; outline-offset: 3px; }
-.tour-music-icon { color: var(--lime); font-size: 17px; }
-.tour-music-status { grid-column: 1 / -1; margin: 0; color: #788179; font-size: 9px; }
+.tour-music-status { margin: 8px 0 0; color: #788179; font-size: 9px; }
 .tour-soundtrack { display: none; }
 .tour-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .tour-video-card { min-width: 0; background: #e9ebe1; }
@@ -302,9 +298,7 @@ h2 { font-size: clamp(43px, 5.3vw, 70px); line-height: 1.06; margin: 0; }
   .film-heading { display: block; margin-bottom: 29px; }
   .film-heading h2 { margin-top: 23px; }
   .film-heading > p { margin: 17px 0 0; }
-  .tour-audio-bar { grid-template-columns: 1fr; gap: 13px; padding: 18px; }
-  .tour-music-button { justify-self: start; }
-  .tour-music-status { grid-column: auto; }
+  .tour-audio-bar { padding: 18px; }
   .tour-video-grid { grid-template-columns: 1fr; gap: 15px; }
   .tour-video-card--wide { grid-column: auto; }
   .tour-video-card--portrait .tour-video-media { aspect-ratio: 3 / 4; }

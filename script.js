@@ -19,70 +19,136 @@ navigation.addEventListener("click", (event) => {
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const tourVideos = document.querySelectorAll(".tour-video-media video");
+const soundtrack = document.querySelector("#tour-soundtrack");
+const soundtrackStatus = document.querySelector("#tour-music-status");
+const videoAudioGains = new WeakMap();
+let videoAudioContext = null;
+let activeTourVideo = null;
+soundtrack.volume = 0.6;
+soundtrack.muted = false;
+
+function routeVideoAudioSilently(video) {
+  if (videoAudioGains.has(video)) return true;
+
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    video.muted = true;
+    soundtrackStatus.textContent = "This browser cannot mix audio; the original video sound remains muted.";
+    return false;
+  }
+
+  try {
+    videoAudioContext ||= new AudioContextConstructor();
+    const source = videoAudioContext.createMediaElementSource(video);
+    const silentGain = videoAudioContext.createGain();
+    // Keep the clip's original audio silent while its native volume controls drive the soundtrack.
+    silentGain.gain.value = 0;
+    source.connect(silentGain);
+    silentGain.connect(videoAudioContext.destination);
+    videoAudioGains.set(video, silentGain);
+    video.defaultMuted = false;
+    video.removeAttribute("muted");
+    video.volume = soundtrack.volume;
+    video.muted = soundtrack.muted;
+    return true;
+  } catch (error) {
+    video.muted = true;
+    console.error("Could not silence the original tour video audio.", error);
+    soundtrackStatus.textContent = "Could not route video audio; the original sound remains muted.";
+    return false;
+  }
+}
+
+function syncSoundtrackToVideo(video) {
+  if (!videoAudioGains.has(video)) {
+    if (!video.muted) video.muted = true;
+    return;
+  }
+  soundtrack.volume = video.volume;
+  soundtrack.muted = video.muted;
+  tourVideos.forEach((otherVideo) => {
+    if (otherVideo === video || !videoAudioGains.has(otherVideo)) return;
+    otherVideo.volume = soundtrack.volume;
+    otherVideo.muted = soundtrack.muted;
+  });
+  if (activeTourVideo === video && !video.paused) {
+    soundtrackStatus.textContent = soundtrack.muted || soundtrack.volume === 0
+      ? "Soundtrack muted · video continues playing"
+      : `Soundtrack playing · volume ${Math.round(soundtrack.volume * 100)}%`;
+  }
+}
+
+function startSoundtrackWithVideo(video) {
+  if (!routeVideoAudioSilently(video)) return;
+
+  const previousVideo = activeTourVideo;
+  const isNewVideo = previousVideo !== video;
+  if (previousVideo && isNewVideo && !previousVideo.paused) {
+    activeTourVideo = null;
+    previousVideo.pause();
+  }
+  activeTourVideo = video;
+
+  if ((isNewVideo || soundtrack.paused) && Number.isFinite(soundtrack.duration) && soundtrack.duration > 0) {
+    soundtrack.currentTime = video.currentTime % soundtrack.duration;
+  }
+  syncSoundtrackToVideo(video);
+  if (videoAudioContext.state === "suspended") {
+    videoAudioContext.resume().catch((error) => {
+      console.error("Could not resume the resort audio context.", error);
+    });
+  }
+  if (soundtrack.paused) {
+    soundtrack.play().catch((error) => {
+      console.error("Could not start the resort soundtrack with the video.", error);
+      soundtrackStatus.textContent = "The soundtrack could not start; the video remains muted.";
+    });
+  }
+}
+
 tourVideos.forEach((video) => {
   video.muted = true;
-  video.defaultMuted = true;
-  video.volume = 0;
+  video.volume = soundtrack.volume;
+  video.addEventListener("play", () => startSoundtrackWithVideo(video));
+  video.addEventListener("pause", () => {
+    if (activeTourVideo !== video) return;
+    soundtrack.pause();
+    soundtrackStatus.textContent = "Soundtrack paused with video";
+  });
+  video.addEventListener("ended", () => {
+    if (activeTourVideo !== video) return;
+    soundtrack.pause();
+    activeTourVideo = null;
+    soundtrackStatus.textContent = "Soundtrack ready · play any tour video";
+  });
+  video.addEventListener("seeked", () => {
+    if (activeTourVideo !== video || !Number.isFinite(soundtrack.duration) || soundtrack.duration <= 0) return;
+    soundtrack.currentTime = video.currentTime % soundtrack.duration;
+  });
   video.addEventListener("volumechange", () => {
-    if (!video.muted || video.volume > 0) {
-      video.muted = true;
-      video.volume = 0;
+    if (!videoAudioGains.has(video)) {
+      if (!video.muted) video.muted = true;
+      return;
     }
+    if (Math.abs(video.volume - soundtrack.volume) < 0.001 && video.muted === soundtrack.muted) return;
+    syncSoundtrackToVideo(video);
   });
 });
 
-const soundtrack = document.querySelector("#tour-soundtrack");
-const soundtrackToggle = document.querySelector("#tour-music-toggle");
-const soundtrackLabel = document.querySelector("#tour-music-label");
-const soundtrackStatus = document.querySelector("#tour-music-status");
-let soundtrackPausedByVisitor = false;
-let soundtrackStartPending = false;
-soundtrack.volume = 0.6;
-
-function updateSoundtrackControl() {
-  const isPlaying = !soundtrack.paused;
-  soundtrackToggle.setAttribute("aria-pressed", String(isPlaying));
-  soundtrackLabel.textContent = isPlaying ? "Pause peaceful music" : "Play peaceful music";
-  soundtrackStatus.textContent = isPlaying
-    ? "Soft instrumental playing · video audio muted"
-    : "Soundtrack off · video audio muted";
-}
-
-async function startSoundtrackFromTour() {
-  if (soundtrackPausedByVisitor || !soundtrack.paused || soundtrackStartPending) return;
-  soundtrackStartPending = true;
-  try {
-    await soundtrack.play();
-  } catch (error) {
-    console.error("Could not start the resort soundtrack from the tour video.", error);
-    soundtrackStatus.textContent = "Tap Play peaceful music if the soundtrack does not start.";
-  } finally {
-    soundtrackStartPending = false;
-  }
-}
-
-tourVideos.forEach((video) => {
-  video.addEventListener("pointerdown", () => {
-    if (video.paused) startSoundtrackFromTour();
-  }, { capture: true });
-  video.addEventListener("play", startSoundtrackFromTour);
+soundtrack.addEventListener("error", () => {
+  console.error("The resort soundtrack could not be loaded.", soundtrack.error);
+  soundtrackStatus.textContent = "The soundtrack could not load; the video remains muted.";
 });
 
-soundtrack.addEventListener("play", updateSoundtrackControl);
-soundtrack.addEventListener("pause", updateSoundtrackControl);
-soundtrackToggle.addEventListener("click", async () => {
-  if (!soundtrack.paused) {
-    soundtrackPausedByVisitor = true;
-    soundtrack.pause();
-    return;
+soundtrack.addEventListener("play", () => {
+  if (activeTourVideo && !activeTourVideo.muted) {
+    soundtrackStatus.textContent = `Soundtrack playing · volume ${Math.round(soundtrack.volume * 100)}%`;
   }
+});
 
-  soundtrackPausedByVisitor = false;
-  try {
-    await soundtrack.play();
-  } catch (error) {
-    console.error("Could not start the resort soundtrack.", error);
-    soundtrackStatus.textContent = "The soundtrack could not start. Please try again.";
+soundtrack.addEventListener("pause", () => {
+  if (activeTourVideo && !activeTourVideo.paused) {
+    soundtrackStatus.textContent = "Soundtrack paused · video continues playing";
   }
 });
 
