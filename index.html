@@ -9,7 +9,7 @@
     <link rel="preload" as="image" href="assets/pool-gardens.jpeg">
     <link rel="stylesheet" href="styles.css?v=tour-videos-soundtrack-1">
     <script>document.documentElement.classList.add("js");</script>
-    <script src="script.js" defer></script>
+    <script src="script.js?v=tour-music-autostart-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -113,14 +113,14 @@
           <p>Explore the grounds, guest room, and pool before planning your stay.</p>
         </div>
         <div class="tour-audio-bar reveal">
-          <p>Every tour video is muted. Play a gentle original instrumental to set a peaceful mood for family time.</p>
+          <p>Videos are muted. Play any clip to start the peaceful instrumental; use the button to pause or resume.</p>
           <button class="tour-music-button" id="tour-music-toggle" type="button" aria-pressed="false" aria-controls="tour-soundtrack">
             <span class="tour-music-icon" aria-hidden="true">♫</span>
             <span id="tour-music-label">Play peaceful music</span>
           </button>
           <p class="tour-music-status" id="tour-music-status" role="status" aria-live="polite">Soundtrack off · video audio muted</p>
         </div>
-        <audio class="tour-soundtrack" id="tour-soundtrack" src="assets/mangroove-peaceful-instrumental.wav" loop preload="none"></audio>
+        <audio class="tour-soundtrack" id="tour-soundtrack" src="assets/mangroove-peaceful-instrumental.wav" loop preload="auto"></audio>
         <div class="tour-video-grid">
           <article class="tour-video-card tour-video-card--wide reveal">
             <div class="tour-video-media">

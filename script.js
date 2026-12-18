@@ -35,6 +35,8 @@ const soundtrack = document.querySelector("#tour-soundtrack");
 const soundtrackToggle = document.querySelector("#tour-music-toggle");
 const soundtrackLabel = document.querySelector("#tour-music-label");
 const soundtrackStatus = document.querySelector("#tour-music-status");
+let soundtrackPausedByVisitor = false;
+let soundtrackStartPending = false;
 soundtrack.volume = 0.6;
 
 function updateSoundtrackControl() {
@@ -46,14 +48,36 @@ function updateSoundtrackControl() {
     : "Soundtrack off · video audio muted";
 }
 
+async function startSoundtrackFromTour() {
+  if (soundtrackPausedByVisitor || !soundtrack.paused || soundtrackStartPending) return;
+  soundtrackStartPending = true;
+  try {
+    await soundtrack.play();
+  } catch (error) {
+    console.error("Could not start the resort soundtrack from the tour video.", error);
+    soundtrackStatus.textContent = "Tap Play peaceful music if the soundtrack does not start.";
+  } finally {
+    soundtrackStartPending = false;
+  }
+}
+
+tourVideos.forEach((video) => {
+  video.addEventListener("pointerdown", () => {
+    if (video.paused) startSoundtrackFromTour();
+  }, { capture: true });
+  video.addEventListener("play", startSoundtrackFromTour);
+});
+
 soundtrack.addEventListener("play", updateSoundtrackControl);
 soundtrack.addEventListener("pause", updateSoundtrackControl);
 soundtrackToggle.addEventListener("click", async () => {
   if (!soundtrack.paused) {
+    soundtrackPausedByVisitor = true;
     soundtrack.pause();
     return;
   }
 
+  soundtrackPausedByVisitor = false;
   try {
     await soundtrack.play();
   } catch (error) {
