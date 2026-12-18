@@ -57,6 +57,17 @@ button { font: inherit; }
 .hero-content > .hero-copy { animation: float-in .8s cubic-bezier(.2,.7,.2,1) .43s both; }
 .hero-content > .button { animation: float-in .8s cubic-bezier(.2,.7,.2,1) .58s both; }
 .hero-caption { animation: float-in .8s cubic-bezier(.2,.7,.2,1) .72s both; }
+.hero-scene { position: absolute; z-index: 1; top: 50%; right: 10%; width: clamp(210px, 26vw, 350px); height: clamp(290px, 37vw, 460px); perspective: 1200px; transform: translateY(-47%); pointer-events: none; }
+.hero-postcard { position: absolute; inset: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.64); background: #dce1d2; box-shadow: 0 30px 70px rgba(8,19,13,.4); transform-style: preserve-3d; animation: postcard-enter 1.45s cubic-bezier(.16,.76,.26,1) .22s both, postcard-float 7s ease-in-out 1.7s infinite; }
+.hero-postcard::before { position: absolute; z-index: 1; inset: 0; border: 1px solid rgba(255,255,255,.3); content: ""; transform: translateZ(15px); pointer-events: none; }
+.hero-postcard img { object-position: 52% center; transform: translateZ(8px) scale(1.02); }
+.postcard-caption { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; gap: 7px; padding: 47px 19px 21px; background: linear-gradient(transparent, rgba(15,27,19,.78)); color: #fff; transform: translateZ(28px); }
+.postcard-caption > span { color: #dce3c2; font-size: 8px; letter-spacing: .2em; }
+.postcard-caption strong { font-family: var(--serif); font-size: clamp(17px, 2vw, 23px); font-weight: 400; }
+.hero-scene-detail { position: absolute; z-index: 2; bottom: 8%; left: -15%; width: 43%; height: 32%; overflow: hidden; border: 5px solid var(--paper); background: var(--paper); box-shadow: 0 17px 33px rgba(8,19,13,.35); transform: translateZ(85px) rotateY(9deg) rotateZ(-7deg); animation: detail-float 5.8s ease-in-out 1.3s infinite; }
+.hero-scene-detail img { object-position: 65% center; }
+.hero-scene-badge { position: absolute; z-index: 3; top: -5%; right: -9%; display: grid; width: 88px; height: 88px; place-items: center; border-radius: 50%; background: var(--lime); box-shadow: 0 12px 25px rgba(8,19,13,.2); color: var(--ink); text-align: center; transform: translateZ(110px) rotate(8deg); }
+.hero-scene-badge span { font-size: 9px; line-height: 1.35; letter-spacing: .04em; }
 
 .section-wrap { padding-left: 13.1%; padding-right: 13.1%; }
 .booking { padding-top: 114px; padding-bottom: 122px; }
@@ -192,11 +203,15 @@ h2 { font-size: clamp(43px, 5.3vw, 70px); line-height: 1.06; margin: 0; }
 
 @keyframes settle { from { transform: scale(1.035); } to { transform: scale(1); } }
 @keyframes float-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes postcard-enter { from { opacity: 0; transform: translate3d(80px, 18px, -100px) rotateY(-36deg) rotateX(12deg) scale(.86); } to { opacity: 1; transform: translate3d(0, 0, 0) rotateY(-14deg) rotateX(4deg) scale(1); } }
+@keyframes postcard-float { 0%, 100% { transform: translate3d(0, 0, 0) rotateY(-14deg) rotateX(4deg) scale(1); } 50% { transform: translate3d(0, -11px, 0) rotateY(-17deg) rotateX(5deg) scale(1); } }
+@keyframes detail-float { 0%, 100% { transform: translateZ(85px) rotateY(9deg) rotateZ(-7deg) translateY(0); } 50% { transform: translateZ(85px) rotateY(9deg) rotateZ(-7deg) translateY(-7px); } }
 @keyframes rotate { to { transform: rotate(360deg); } }
 @keyframes counter-rotate { to { transform: rotate(-360deg); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .hero-postcard, .hero-scene-detail { animation: none !important; opacity: 1; }
 }
 
 @media (min-width: 1500px) {
@@ -211,6 +226,9 @@ h2 { font-size: clamp(43px, 5.3vw, 70px); line-height: 1.06; margin: 0; }
   .gallery-grid { grid-template-rows: 210px 200px; }
   .contact-content { padding: 60px 8%; }
   .site-footer { padding-left: 5%; padding-right: 5%; }
+}
+@media (max-width: 760px) {
+  .hero-scene { display: none; }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 68px; }
