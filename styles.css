@@ -141,8 +141,23 @@ h2 { font-size: clamp(43px, 5.3vw, 70px); line-height: 1.06; margin: 0; }
 .film-heading h2 { margin-top: 27px; }
 .film-heading h2 em { color: #7d8c65; }
 .film-heading > p { max-width: 250px; margin: 0 0 6px; color: #68746b; font-size: 13px; line-height: 1.9; }
-.film-frame { width: 100%; aspect-ratio: 16 / 9; background: #20342c; overflow: hidden; }
-.film-frame video { display: block; width: 100%; height: 100%; object-fit: contain; background: #20342c; }
+.tour-audio-bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 24px; margin-bottom: 28px; padding: 20px 23px; background: #e9ebe1; }
+.tour-audio-bar > p:first-child { max-width: 430px; margin: 0; color: #68746b; font-size: 11px; line-height: 1.7; }
+.tour-music-button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 11px; padding: 0 17px; border: 1px solid var(--green); background: var(--green); color: #fff; cursor: pointer; font: 11px var(--sans); transition: background .2s ease; }
+.tour-music-button:hover { background: #425f49; }
+.tour-music-button:focus-visible { outline: 2px solid #71815d; outline-offset: 3px; }
+.tour-music-icon { color: var(--lime); font-size: 17px; }
+.tour-music-status { grid-column: 1 / -1; margin: 0; color: #788179; font-size: 9px; }
+.tour-soundtrack { display: none; }
+.tour-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tour-video-card { min-width: 0; background: #e9ebe1; }
+.tour-video-card--wide { grid-column: 1 / -1; }
+.tour-video-media { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #17281f; }
+.tour-video-card--portrait .tour-video-media { aspect-ratio: 4 / 5; }
+.tour-video-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #17281f; }
+.tour-video-caption { display: flex; align-items: baseline; gap: 15px; padding: 17px 20px 19px; }
+.tour-video-caption > span { color: #84916a; font-size: 9px; letter-spacing: .12em; }
+.tour-video-caption h3 { margin: 0; color: #35483a; font: 400 20px/1.35 var(--serif); }
 
 .quote-band { min-height: 320px; background: var(--green); color: #f4f2e9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 55px 20px; }
 .quote-mark { color: var(--lime); font-family: var(--serif); font-size: 58px; line-height: .8; }
@@ -287,7 +302,14 @@ h2 { font-size: clamp(43px, 5.3vw, 70px); line-height: 1.06; margin: 0; }
   .film-heading { display: block; margin-bottom: 29px; }
   .film-heading h2 { margin-top: 23px; }
   .film-heading > p { margin: 17px 0 0; }
-  .film-frame { aspect-ratio: 4 / 3; margin-left: -7vw; width: calc(100% + 14vw); }
+  .tour-audio-bar { grid-template-columns: 1fr; gap: 13px; padding: 18px; }
+  .tour-music-button { justify-self: start; }
+  .tour-music-status { grid-column: auto; }
+  .tour-video-grid { grid-template-columns: 1fr; gap: 15px; }
+  .tour-video-card--wide { grid-column: auto; }
+  .tour-video-card--portrait .tour-video-media { aspect-ratio: 3 / 4; }
+  .tour-video-caption { padding: 14px 16px 17px; }
+  .tour-video-caption h3 { font-size: 18px; }
   .quote-band { min-height: 260px; }
   .quote-band p { font-size: 27px; }
   .gallery { padding-top: 83px; padding-bottom: 88px; }

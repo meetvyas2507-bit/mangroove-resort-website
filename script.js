@@ -18,6 +18,50 @@ navigation.addEventListener("click", (event) => {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+const tourVideos = document.querySelectorAll(".tour-video-media video");
+tourVideos.forEach((video) => {
+  video.muted = true;
+  video.defaultMuted = true;
+  video.volume = 0;
+  video.addEventListener("volumechange", () => {
+    if (!video.muted || video.volume > 0) {
+      video.muted = true;
+      video.volume = 0;
+    }
+  });
+});
+
+const soundtrack = document.querySelector("#tour-soundtrack");
+const soundtrackToggle = document.querySelector("#tour-music-toggle");
+const soundtrackLabel = document.querySelector("#tour-music-label");
+const soundtrackStatus = document.querySelector("#tour-music-status");
+soundtrack.volume = 0.6;
+
+function updateSoundtrackControl() {
+  const isPlaying = !soundtrack.paused;
+  soundtrackToggle.setAttribute("aria-pressed", String(isPlaying));
+  soundtrackLabel.textContent = isPlaying ? "Pause peaceful music" : "Play peaceful music";
+  soundtrackStatus.textContent = isPlaying
+    ? "Soft instrumental playing · video audio muted"
+    : "Soundtrack off · video audio muted";
+}
+
+soundtrack.addEventListener("play", updateSoundtrackControl);
+soundtrack.addEventListener("pause", updateSoundtrackControl);
+soundtrackToggle.addEventListener("click", async () => {
+  if (!soundtrack.paused) {
+    soundtrack.pause();
+    return;
+  }
+
+  try {
+    await soundtrack.play();
+  } catch (error) {
+    console.error("Could not start the resort soundtrack.", error);
+    soundtrackStatus.textContent = "The soundtrack could not start. Please try again.";
+  }
+});
+
 const entranceScene = document.querySelector("#top");
 const entranceStage = entranceScene.querySelector(".hero-stage");
 const transitionCopy = entranceScene.querySelector(".hero-transition-copy");
