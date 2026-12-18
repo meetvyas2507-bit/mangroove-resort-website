@@ -72,6 +72,7 @@ bookingForm.addEventListener("submit", (event) => {
     `Check-in: ${formatDate(request.get("checkIn"))}`,
     `Check-out: ${formatDate(request.get("checkOut"))}`,
     `Guests: ${adults} adult${adults === 1 ? "" : "s"}; ${children} child${children === 1 ? "" : "ren"} under 10`,
+    `Rooms requested: ${request.get("rooms")}`,
     `Bed preference: ${request.get("bed")}`,
     `Room preference: ${request.get("room")}`
   ].join("\n");

@@ -71,27 +71,13 @@
                 <input id="guest-contact" name="guestContact" type="text" autocomplete="tel" placeholder="How the resort can reach you" required>
               </label>
               <label class="form-field" for="adults">Adults
-                <select id="adults" name="adults" required>
-                  <option value="1">1 adult</option>
-                  <option value="2" selected>2 adults</option>
-                  <option value="3">3 adults</option>
-                  <option value="4">4 adults</option>
-                  <option value="5">5 adults</option>
-                  <option value="6">6 adults</option>
-                  <option value="7">7 adults</option>
-                  <option value="8">8 adults</option>
-                </select>
+                <input id="adults" name="adults" type="number" min="1" step="1" value="2" required>
               </label>
               <label class="form-field" for="children">Children under 10
-                <select id="children" name="children" required>
-                  <option value="0" selected>None</option>
-                  <option value="1">1 child</option>
-                  <option value="2">2 children</option>
-                  <option value="3">3 children</option>
-                  <option value="4">4 children</option>
-                  <option value="5">5 children</option>
-                  <option value="6">6 children</option>
-                </select>
+                <input id="children" name="children" type="number" min="0" step="1" value="0" required>
+              </label>
+              <label class="form-field" for="rooms">Rooms requested
+                <input id="rooms" name="rooms" type="number" min="1" step="1" value="1" required>
               </label>
             </div>
             <div class="booking-preferences">
